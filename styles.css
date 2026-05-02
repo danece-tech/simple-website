@@ -1,0 +1,162 @@
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #0b0b0b;
+    color: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+}
+
+/* HERO */
+.hero {
+    height: 95vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
+    url('https://images.unsplash.com/photo-1558002038-1055907df827?w=1600') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+}
+
+/* BUTTON */
+.btn-accent {
+    background: #E84C3D;
+    border: none;
+}
+
+.btn-accent:hover {
+    background: #c0392b;
+}
+
+/* SECTION */
+.section {
+    padding: 80px 0;
+}
+
+/* SOLUTIONS PAGE FIX */
+.solutions-section {
+    background: #f5f5f5;
+    padding: 80px 0;
+}
+
+.solution-card {
+    text-align: center;
+}
+
+.solution-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+.solution-card p {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* HOVER */
+.solution-card:hover img {
+    border-color: #E84C3D;
+    transform: scale(1.03);
+    transition: 0.3s;
+}
+
+/* CONTACT */
+.contact-section {
+    background: #f5f5f5;
+    color: #111;
+    padding: 80px 0;
+}
+
+.contact-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.contact-box i {
+    background: #6c8cd5;
+    color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.contact-box:hover {
+    transform: translateY(-5px);
+}
+
+/* MAP */
+.map-container iframe {
+    width: 100%;
+    height: 350px;
+    border: 0;
+}
+
+/* FOOTER */
+.footer {
+    background: #000;
+    padding: 40px 0;
+}
+
+/* WHATSAPP BUTTON */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: #fff;
+    font-size: 24px;
+    padding: 12px 15px;
+    border-radius: 50%;
+    z-index: 1000;
+}
+
+/* BRAND GRID */
+.brand-grid {
+    margin-top: 20px;
+}
+
+.brand-logo {
+    width: 100%;
+    max-height: 60px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+.brand-logo:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+
+/* CLIENT LOGOS */
+.client-logo {
+    height: 60px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.client-logo:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.05);
+}
