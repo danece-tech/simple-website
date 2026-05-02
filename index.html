@@ -292,4 +292,22 @@ We help protect what matters most.
     <i class="fab fa-whatsapp"></i>
     </a>
     
+</div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+            }
+        });
+    });
+    
+    document.querySelectorAll('.fade-up, .fade-left, .fade-right')
+    .forEach(el => observer.observe(el));
+</script>
+
+</body>
+
 </html>
