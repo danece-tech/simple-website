@@ -10,6 +10,14 @@ body {
     backdrop-filter: blur(10px);
 }
 
+.navbar-brand img {
+    width: 200px;
+    height: auto;
+    max-width: 100%;
+    background: transparent;
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.8));
+}
+
 /* HERO */
 .hero {
     height: 95vh;
