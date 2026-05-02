@@ -109,7 +109,46 @@ body {
 /* FOOTER */
 .footer {
     background: #000;
-    padding: 40px 0;
+    color: #ccc;
+    padding: 60px 0 20px;
+}
+
+/* TEXT */
+.footer-text {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* LINKS */
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #E84C3D;
+}
+
+/* HEADINGS */
+.footer h5 {
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+/* BOTTOM */
+.footer-bottom {
+    font-size: 13px;
+    opacity: 0.7;
 }
 
 /* WHATSAPP BUTTON */
@@ -307,4 +346,41 @@ body {
 .show {
     opacity: 1 !important;
     transform: translate(0) !important;
+}
+
+/* SOCIAL ICONS */
+.social-icons a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    margin-right: 10px;
+    text-align: center;
+    background: #111;
+    color: #fff;
+    border-radius: 50%;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+/* HOVER COLORS (BRAND COLORS) */
+.social-icons a:hover {
+    transform: translateY(-3px);
+}
+
+/* INDIVIDUAL COLORS */
+.social-icons a:nth-child(1):hover {
+    background: #1877F2; /* Facebook */
+}
+
+.social-icons a:nth-child(2):hover {
+    background: #000; /* X */
+}
+
+.social-icons a:nth-child(3):hover {
+    background: #FF0000; /* YouTube */
+}
+
+.social-icons a:nth-child(4):hover {
+    background: #E1306C; /* Instagram */
 }
