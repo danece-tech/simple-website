@@ -129,6 +129,12 @@ body {
    ----------------------------------------------------------------------------- */
 
 .site-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 100;
+    width: 100%;
     background: var(--color-nav-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -174,7 +180,7 @@ body {
         right: 0;
         top: var(--site-nav-height);
         bottom: 0;
-        z-index: 40;
+        z-index: 90;
         display: flex;
         flex-direction: column;
         align-items: stretch;
