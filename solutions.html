@@ -16,12 +16,15 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: {
-                            300: '#f49a91',
-                            400: '#ec6b5e',
-                            500: '#e84c3d',
-                            600: '#c0392b',
-                            700: '#a0281f',
+                        primary: {
+                            DEFAULT: '#3b82f6',
+                            light: '#eff6ff',
+                            dark: '#1d4ed8',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
                         },
                     },
                     transitionTimingFunction: {
@@ -32,6 +35,9 @@
                         350: '350ms',
                         450: '450ms',
                     },
+                    boxShadow: {
+                        primary: '0 8px 24px rgba(59, 130, 246, 0.4)',
+                    },
                 },
             },
         };
@@ -41,17 +47,17 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
 </head>
-<body class="overflow-x-hidden bg-neutral-950 antialiased">
+<body class="overflow-x-hidden antialiased" style="background-color: var(--color-bg-canvas);">
 
     <header class="site-nav">
         <div class="mx-auto flex h-[var(--site-nav-height)] max-w-7xl items-center justify-between px-4 md:px-8">
-            <a class="flex shrink-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400" href="index.html">
+            <a class="flex shrink-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400" href="index.html">
                 <img class="site-logo" src="logo.png" width="460" height="90" alt="Owls Eye Surveillance">
             </a>
 
             <button
                 type="button"
-                class="inline-flex items-center justify-center rounded-lg border border-white/15 p-2 text-white/90 transition-colors duration-250 ease-premium hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 lg:hidden"
+                class="inline-flex items-center justify-center rounded-lg border border-white/15 p-2 text-white/90 transition-colors duration-250 ease-premium hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 lg:hidden"
                 data-nav-toggle
                 aria-expanded="false"
                 aria-controls="site-nav-panel-sol"

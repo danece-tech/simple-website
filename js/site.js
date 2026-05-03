@@ -108,6 +108,71 @@
     }
 
     /* -------------------------------------------------------------------------
+       Scroll-spy — keeps nav-link-active in sync with visible section
+       Watches #about and #contact via IntersectionObserver; falls back to
+       the page-level link (Home / Solutions) when neither is in view.
+       ------------------------------------------------------------------------- */
+    function initScrollSpy() {
+        var navLinks = document.querySelectorAll('.site-nav .nav-link');
+        if (!navLinks.length) return;
+
+        // Only anchor-linked sections need observing; page links are static.
+        var sections = ['#about', '#contact']
+            .map(function (id) { return document.querySelector(id); })
+            .filter(Boolean);
+
+        if (!sections.length) return;
+
+        // The link that is "active by page" when no section is highlighted.
+        var pageFallback = document.querySelector('.site-nav .nav-link[href="index.html"]') ||
+                           document.querySelector('.site-nav .nav-link[href="solutions.html"]');
+
+        function setActive(link) {
+            navLinks.forEach(function (l) { l.classList.remove('nav-link-active'); });
+            if (link) link.classList.add('nav-link-active');
+        }
+
+        // Track how many observed sections are currently intersecting.
+        var intersecting = new Set();
+
+        var observer = new IntersectionObserver(
+            function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        intersecting.add(entry.target.id);
+                    } else {
+                        intersecting.delete(entry.target.id);
+                    }
+                });
+
+                // Pick the topmost visible section.
+                var activeId = null;
+                sections.forEach(function (sec) {
+                    if (intersecting.has(sec.id)) activeId = sec.id;
+                });
+
+                if (activeId) {
+                    var match = document.querySelector('.site-nav .nav-link[href="#' + activeId + '"]');
+                    setActive(match || pageFallback);
+                } else {
+                    // Restore page-level active link (e.g. "Home") when scrolled back to top.
+                    if (pageFallback) {
+                        navLinks.forEach(function (l) { l.classList.remove('nav-link-active'); });
+                        pageFallback.classList.add('nav-link-active');
+                    }
+                }
+            },
+            {
+                // Fire when the section occupies ≥ 25 % of the viewport.
+                threshold: 0.25,
+                rootMargin: '0px 0px 0px 0px'
+            }
+        );
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+    }
+
+    /* -------------------------------------------------------------------------
        Hero video — hide shimmer skeleton when frames are ready
        ------------------------------------------------------------------------- */
     function initHeroSkeleton() {
@@ -168,6 +233,7 @@
         initMobileNav();
         initScrollReveals();
         initAnchorScroll();
+        initScrollSpy();
         initHeroSkeleton();
         initLazyMap();
     });

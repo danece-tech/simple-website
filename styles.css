@@ -4,57 +4,59 @@
    ============================================================================= */
 
 :root {
-    --palette-brand-700: #a0281f;
-    --palette-brand-600: #c0392b;
-    --palette-brand-500: #e84c3d;
-    --palette-brand-400: #ec6b5e;
-    --palette-brand-300: #f49a91;
+    /* Electric royal-blue palette — premium SaaS / security platform register */
+    --palette-brand-700: #1d4ed8;
+    --palette-brand-600: #2563eb;
+    --palette-brand-500: #3b82f6;
+    --palette-brand-400: #60a5fa;
+    --palette-brand-300: #93c5fd;
+    --palette-brand-light: #eff6ff;
 
-    --palette-neutral-0: #ffffff;
-    --palette-neutral-100: #f5f5f5;
-    --palette-neutral-200: #e8e8e8;
-    --palette-neutral-400: #a3a3a3;
-    --palette-neutral-500: #737373;
-    --palette-neutral-600: #525252;
-    --palette-neutral-700: #3d3d3d;
-    --palette-neutral-800: #1f1f1f;
-    --palette-neutral-850: #181818;
-    --palette-neutral-900: #141414;
-    --palette-neutral-950: #0b0b0b;
+    /* Deep navy-charcoal neutrals — richer dark mode than pure black */
+    --palette-neutral-0:   #ffffff;
+    --palette-neutral-100: #f8fafc;
+    --palette-neutral-200: #e2e8f0;
+    --palette-neutral-400: #94a3b8;
+    --palette-neutral-500: #64748b;
+    --palette-neutral-600: #475569;
+    --palette-neutral-700: #334155;
+    --palette-neutral-800: #1e293b;
+    --palette-neutral-850: #172033;
+    --palette-neutral-900: #0f172a;
+    --palette-neutral-950: #080c14;
 
-    --alpha-backdrop-hero: 0.6;
+    --alpha-backdrop-hero: 0.65;
 
-    --color-bg-canvas: var(--palette-neutral-950);
-    --color-bg-raised: var(--palette-neutral-900);
-    --color-bg-surface: var(--palette-neutral-850);
-    --color-text-primary: var(--palette-neutral-0);
-    --color-text-secondary: #d1d1d1;
-    --color-text-muted: #b3b3b3;
-    --color-border-subtle: color-mix(in srgb, var(--palette-neutral-0) 14%, transparent);
-    --color-border-strong: color-mix(in srgb, var(--palette-neutral-0) 22%, transparent);
+    --color-bg-canvas:      var(--palette-neutral-950);
+    --color-bg-raised:      var(--palette-neutral-900);
+    --color-bg-surface:     var(--palette-neutral-850);
+    --color-text-primary:   var(--palette-neutral-0);
+    --color-text-secondary: #cbd5e1;
+    --color-text-muted:     #94a3b8;
+    --color-border-subtle:  color-mix(in srgb, var(--palette-neutral-0) 10%, transparent);
+    --color-border-strong:  color-mix(in srgb, var(--palette-neutral-0) 18%, transparent);
 
-    --color-accent: var(--palette-brand-500);
-    --color-accent-hover: var(--palette-brand-600);
-    --color-accent-active: var(--palette-brand-700);
-    --color-accent-muted: color-mix(in srgb, var(--palette-brand-500) 35%, transparent);
-    --color-on-accent: var(--palette-neutral-0);
+    --color-accent:         var(--palette-brand-500);
+    --color-accent-hover:   var(--palette-brand-600);
+    --color-accent-active:  var(--palette-brand-700);
+    --color-accent-muted:   color-mix(in srgb, var(--palette-brand-500) 30%, transparent);
+    --color-on-accent:      var(--palette-neutral-0);
 
-    /* Solid bar matches typical logo PNG (#000) — avoids “floating box” vs translucent charcoal */
-    --color-nav-bg: #000000;
-    --color-nav-border: rgba(255, 255, 255, 0.06);
-    --color-nav-border-accent: color-mix(in srgb, var(--palette-brand-500) 35%, transparent);
+    /* Deep navy nav — matches premium dark-mode SaaS aesthetic */
+    --color-nav-bg:           #060a12;
+    --color-nav-border:       color-mix(in srgb, var(--palette-brand-500) 18%, transparent);
+    --color-nav-border-accent: color-mix(in srgb, var(--palette-brand-500) 50%, transparent);
 
-    --color-hero-scrim: rgba(0, 0, 0, var(--alpha-backdrop-hero));
+    --color-hero-scrim: rgba(6, 10, 18, var(--alpha-backdrop-hero));
 
-    --color-footer-bg: #000000;
-    --color-footer-text: #c9c9c9;
+    --color-footer-bg:      #060a12;
+    --color-footer-text:    #94a3b8;
     --color-footer-heading: var(--palette-neutral-0);
 
     --focus-ring-color: color-mix(in srgb, var(--palette-brand-400) 85%, var(--palette-neutral-0));
     --focus-ring-offset: 2px;
 
     --ease-premium: cubic-bezier(0.4, 0, 0.2, 1);
-    /* Taller bar so wide logos keep tagline text readable */
     --site-nav-height: 5.25rem;
 
     color-scheme: dark;
@@ -64,9 +66,9 @@
     --color-bg-canvas: var(--palette-neutral-100);
     --color-bg-raised: var(--palette-neutral-0);
     --color-bg-surface: var(--palette-neutral-0);
-    --color-text-primary: #141414;
-    --color-text-secondary: #3d3d3d;
-    --color-text-muted: #525252;
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #334155;
+    --color-text-muted: #475569;
     --color-border-subtle: color-mix(in srgb, var(--palette-neutral-900) 10%, transparent);
     --color-border-strong: color-mix(in srgb, var(--palette-neutral-900) 16%, transparent);
     color-scheme: light;
@@ -147,8 +149,8 @@ body {
 }
 
 .site-nav--scrolled {
-    background: #000000;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    background: #060a12;
+    box-shadow: 0 12px 32px rgba(6, 10, 18, 0.8), 0 0 0 1px color-mix(in srgb, var(--palette-brand-500) 20%, transparent);
     border-bottom-color: var(--color-nav-border-accent);
 }
 
@@ -187,7 +189,7 @@ body {
         align-items: stretch;
         gap: 0.25rem;
         padding: 1.25rem 1.5rem 2rem;
-        background: #000000;
+        background: #060a12;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         border-top: 1px solid var(--color-border-subtle);
@@ -314,7 +316,9 @@ img.site-logo {
     position: absolute;
     inset: 0;
     z-index: 30;
-    background: var(--color-hero-scrim);
+    background:
+        radial-gradient(ellipse 80% 60% at 50% 60%, color-mix(in srgb, var(--palette-brand-600) 22%, transparent), transparent),
+        var(--color-hero-scrim);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -383,27 +387,32 @@ img.site-logo {
     gap: 0.5rem;
     padding: 0.75rem 1.75rem;
     font-weight: 600;
+    letter-spacing: 0.01em;
     color: var(--color-on-accent);
-    background: var(--color-accent);
-    border: none;
+    background: linear-gradient(135deg, var(--palette-brand-500) 0%, var(--palette-brand-600) 100%);
+    border: 1px solid color-mix(in srgb, var(--palette-brand-400) 40%, transparent);
     border-radius: 0.5rem;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--palette-brand-700) 35%, transparent);
+    box-shadow:
+        0 2px 8px color-mix(in srgb, var(--palette-brand-600) 40%, transparent),
+        0 0 0 0 color-mix(in srgb, var(--palette-brand-400) 0%, transparent);
     transition:
         transform 0.28s var(--ease-premium),
         box-shadow 0.28s var(--ease-premium),
-        background-color 0.28s var(--ease-premium),
+        background 0.28s var(--ease-premium),
         filter 0.28s var(--ease-premium);
 }
 
 .btn-accent:hover {
-    background: var(--color-accent-hover);
+    background: linear-gradient(135deg, var(--palette-brand-400) 0%, var(--palette-brand-500) 100%);
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--palette-brand-600) 45%, transparent);
-    filter: brightness(1.03);
+    box-shadow:
+        0 8px 28px color-mix(in srgb, var(--palette-brand-500) 55%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--palette-brand-400) 30%, transparent);
+    filter: brightness(1.04);
 }
 
 .btn-accent:active {
-    background: var(--color-accent-active);
+    background: linear-gradient(135deg, var(--palette-brand-600) 0%, var(--palette-brand-700) 100%);
     transform: translateY(0) scale(0.98);
 }
 
@@ -418,6 +427,7 @@ img.site-logo {
 
 .section {
     padding: 80px 0;
+    background-color: var(--color-bg-canvas);
 }
 
 .bg-dark.text-light,
@@ -487,8 +497,11 @@ section.bg-dark {
 
 .solution-card-new:hover,
 .solution-card-new:focus-within {
-    border-color: var(--color-accent-muted);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    border-color: color-mix(in srgb, var(--palette-brand-500) 55%, transparent);
+    box-shadow:
+        0 16px 40px rgba(6, 10, 18, 0.6),
+        0 0 0 1px color-mix(in srgb, var(--palette-brand-500) 30%, transparent),
+        0 4px 24px color-mix(in srgb, var(--palette-brand-600) 25%, transparent);
     transform: translateY(-4px);
 }
 
@@ -771,8 +784,11 @@ section.bg-dark {
 
 .about-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    border-color: var(--color-accent-muted);
+    box-shadow:
+        0 16px 40px rgba(6, 10, 18, 0.6),
+        0 0 0 1px color-mix(in srgb, var(--palette-brand-500) 30%, transparent),
+        0 4px 24px color-mix(in srgb, var(--palette-brand-600) 20%, transparent);
+    border-color: color-mix(in srgb, var(--palette-brand-500) 45%, transparent);
 }
 
 #about ul li {
