@@ -39,9 +39,10 @@
     --color-accent-muted: color-mix(in srgb, var(--palette-brand-500) 35%, transparent);
     --color-on-accent: var(--palette-neutral-0);
 
-    --color-nav-bg: color-mix(in srgb, var(--palette-neutral-950) 78%, transparent);
-    --color-nav-border: color-mix(in srgb, var(--palette-brand-500) 38%, transparent);
-    --color-logo-glow: color-mix(in srgb, var(--palette-brand-500) 28%, transparent);
+    /* Solid bar matches typical logo PNG (#000) — avoids “floating box” vs translucent charcoal */
+    --color-nav-bg: #000000;
+    --color-nav-border: rgba(255, 255, 255, 0.06);
+    --color-nav-border-accent: color-mix(in srgb, var(--palette-brand-500) 35%, transparent);
 
     --color-hero-scrim: rgba(0, 0, 0, var(--alpha-backdrop-hero));
 
@@ -53,7 +54,8 @@
     --focus-ring-offset: 2px;
 
     --ease-premium: cubic-bezier(0.4, 0, 0.2, 1);
-    --site-nav-height: 4rem;
+    /* Taller bar so wide logos keep tagline text readable */
+    --site-nav-height: 5.25rem;
 
     color-scheme: dark;
 }
@@ -136,8 +138,7 @@ body {
     z-index: 100;
     width: 100%;
     background: var(--color-nav-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    /* No backdrop blur — keeps one flat black plane behind the logo */
     border-bottom: 1px solid var(--color-nav-border);
     transition:
         background-color 0.35s var(--ease-premium),
@@ -146,9 +147,9 @@ body {
 }
 
 .site-nav--scrolled {
-    background: color-mix(in srgb, var(--palette-neutral-950) 92%, transparent);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.42);
-    border-bottom-color: color-mix(in srgb, var(--palette-brand-500) 52%, transparent);
+    background: #000000;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    border-bottom-color: var(--color-nav-border-accent);
 }
 
 .site-nav .nav-link {
@@ -186,9 +187,9 @@ body {
         align-items: stretch;
         gap: 0.25rem;
         padding: 1.25rem 1.5rem 2rem;
-        background: color-mix(in srgb, var(--palette-neutral-950) 96%, transparent);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        background: #000000;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
         border-top: 1px solid var(--color-border-subtle);
         transform: translate3d(0, -12px, 0);
         opacity: 0;
@@ -232,43 +233,59 @@ body {
 img.site-logo {
     background: transparent;
     object-fit: contain;
-    /* Subtle depth — avoid oversized glow that reads like a display ad */
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 8px var(--color-logo-glow));
 }
 
-/* Header: wider mark — width caps raised; height nudged up so proportions stay clear */
+/*
+ * Nav logo: size by max bounds only (height + width caps).
+ * A fixed pixel height was shrinking wide marks so the small line under “OWLS EYE” vanished.
+ */
 .site-nav img.site-logo {
     display: block;
     width: auto;
-    height: 2.5rem;
-    max-width: min(220px, 58vw);
+    height: auto;
+    max-height: calc(var(--site-nav-height) - 0.65rem);
+    max-width: min(340px, 88vw);
+    object-fit: contain;
+    object-position: left center;
+    /* Slight lift helps blue/cyan logo lettering read on #000 without colored halos */
+    filter: brightness(1.07) contrast(1.12);
+    transition: transform 0.25s var(--ease-premium), filter 0.25s var(--ease-premium);
+}
+
+.site-nav a:hover img.site-logo,
+.site-nav a:focus-visible img.site-logo {
+    transform: scale(1.02);
+    filter: brightness(1.12) contrast(1.15);
 }
 
 @media (min-width: 640px) {
     .site-nav img.site-logo {
-        height: 2.75rem;
-        max-width: min(260px, 42vw);
+        max-width: min(400px, 58vw);
+        max-height: calc(var(--site-nav-height) - 0.5rem);
     }
 }
 
 @media (min-width: 1024px) {
     .site-nav img.site-logo {
-        height: 3rem;
-        max-width: min(300px, 34vw);
+        max-width: min(460px, 36vw);
+        max-height: calc(var(--site-nav-height) - 0.45rem);
     }
 }
 
-/* Footer: slightly larger but still proportioned */
+/* Footer: faint neutral depth only */
 .footer img.site-logo {
-    height: 3rem;
-    max-width: min(280px, 85vw);
     width: auto;
+    height: auto;
+    max-height: 4rem;
+    max-width: min(360px, 88vw);
+    object-fit: contain;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55)) brightness(1.06) contrast(1.1);
 }
 
 @media (min-width: 768px) {
     .footer img.site-logo {
-        height: 3.25rem;
-        max-width: min(320px, 70vw);
+        max-height: 4.25rem;
+        max-width: min(400px, 72vw);
     }
 }
 
