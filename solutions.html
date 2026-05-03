@@ -13,16 +13,35 @@
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
 <div class="container">
-<a href="index.html" class="navbar-brand">
-<img src="logo.png" height="50">
+<a class="navbar-brand" href="index.html">
+<img class="site-logo" src="logo.png" height="50" alt="Owls Eye Surveillance">
 </a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navSolutions" aria-controls="navSolutions" aria-expanded="false" aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div id="navSolutions" class="collapse navbar-collapse">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item">
+<a href="index.html" class="nav-link">Home</a>
+</li>
+<li class="nav-item">
+<a href="solutions.html" class="nav-link active" aria-current="page">Solutions</a>
+</li>
+<li class="nav-item">
+<a href="index.html#about" class="nav-link">About</a>
+</li>
+<li class="nav-item">
+<a href="index.html#contact" class="nav-link">Contact</a>
+</li>
+</ul>
+</div>
 </div>
 </nav>
 
-<!-- SOLUTIONS -->
 <section class="solutions-section">
 <div class="container">
 
@@ -30,87 +49,86 @@
 
 <div class="row g-4">
 
-<!-- CARD -->
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/cctv.jpg">
+<img src="images/solutions/cctv.jpg" alt="CCTV Surveillance">
 <div class="overlay">CCTV Surveillance</div>
 </div>
 </div>
 
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/network.jpg">
+<img src="images/solutions/network.jpg" alt="Networking">
 <div class="overlay">Networking</div>
 </div>
 </div>
 
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/fire.jpg">
+<img src="images/solutions/fire.jpg" alt="Fire Alarm">
 <div class="overlay">Fire Alarm</div>
 </div>
 </div>
 
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/intruder.jpg">
+<img src="images/solutions/intruder.jpg" alt="Intruder Alarm">
 <div class="overlay">Intruder Alarm</div>
 </div>
 </div>
 
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/access.jpg">
+<img src="images/solutions/access.jpg" alt="Access Control">
 <div class="overlay">Access Control</div>
 </div>
 </div>
 
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/wifi.jpg">
+<img src="images/solutions/wifi.jpg" alt="Wi-Fi Systems">
 <div class="overlay">Wi-Fi Systems</div>
 </div>
 </div>
 
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/pa.jpg">
+<img src="images/solutions/pa.jpg" alt="PA System">
 <div class="overlay">PA System</div>
 </div>
 </div>
 
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/ups.jpg">
+<img src="images/solutions/ups.jpg" alt="UPS / Inverters">
 <div class="overlay">UPS / Inverters</div>
 </div>
 </div>
 
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/solar.jpg">
+<img src="images/solutions/solar.jpg" alt="Solar Systems">
 <div class="overlay">Solar Systems</div>
 </div>
 </div>
 
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/biometric.jpg">
+<img src="images/solutions/biometric.jpg" alt="Biometric Attendance">
 <div class="overlay">Biometric Attendance</div>
 </div>
 </div>
 
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/vdp.jpg">
+<img src="images/solutions/vdp.jpg" alt="Video Door Phone">
 <div class="overlay">Video Door Phone</div>
 </div>
 </div>
 
 <div class="col-md-4 col-lg-3">
 <div class="solution-card-new">
-<img src="images/solutions/automation.jpg">
+<img src="images/solutions/automation.jpg" alt="Home Automation">
 <div class="overlay">Home Automation</div>
 </div>
 </div>
@@ -119,5 +137,6 @@
 </div>
 </section>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

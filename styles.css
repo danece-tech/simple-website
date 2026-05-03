@@ -1,28 +1,168 @@
+/* =============================================================================
+   OwlsEye — design tokens & semantic colors (single source of truth)
+   Contrast targets: body text ≥ 4.5:1, UI focus/hover meet WCAG 2.1 AA
+   ============================================================================= */
+
+:root {
+    /* Brand scale (anchor: primary accent) */
+    --palette-brand-700: #a0281f;
+    --palette-brand-600: #c0392b;
+    --palette-brand-500: #e84c3d;
+    --palette-brand-400: #ec6b5e;
+    --palette-brand-300: #f49a91;
+
+    /* Neutrals (dark UI) */
+    --palette-neutral-0: #ffffff;
+    --palette-neutral-100: #f5f5f5;
+    --palette-neutral-200: #e8e8e8;
+    --palette-neutral-400: #a3a3a3;
+    --palette-neutral-500: #737373;
+    --palette-neutral-600: #525252;
+    --palette-neutral-700: #3d3d3d;
+    --palette-neutral-800: #1f1f1f;
+    --palette-neutral-850: #181818;
+    --palette-neutral-900: #141414;
+    --palette-neutral-950: #0b0b0b;
+
+    /* Utility alpha */
+    --alpha-backdrop-strong: 0.78;
+    --alpha-backdrop-hero: 0.6;
+    --alpha-overlay-card: 0.8;
+    --alpha-border-subtle: 0.22;
+
+    /* Semantic — default dark canvas */
+    --color-bg-canvas: var(--palette-neutral-950);
+    --color-bg-raised: var(--palette-neutral-900);
+    --color-bg-surface: var(--palette-neutral-850);
+    --color-bg-glass: color-mix(in srgb, var(--palette-neutral-950) 72%, transparent);
+    --color-text-primary: var(--palette-neutral-0);
+    --color-text-secondary: #d1d1d1;
+    --color-text-muted: #b3b3b3;
+    --color-border-subtle: color-mix(in srgb, var(--palette-neutral-0) 14%, transparent);
+    --color-border-strong: color-mix(in srgb, var(--palette-neutral-0) 22%, transparent);
+
+    --color-accent: var(--palette-brand-500);
+    --color-accent-hover: var(--palette-brand-600);
+    --color-accent-active: var(--palette-brand-700);
+    --color-accent-muted: color-mix(in srgb, var(--palette-brand-500) 35%, transparent);
+    --color-on-accent: var(--palette-neutral-0);
+
+    /* Navbar + logo harmony */
+    --color-nav-bg: color-mix(in srgb, var(--palette-neutral-950) 78%, transparent);
+    --color-nav-border: color-mix(in srgb, var(--palette-brand-500) 38%, transparent);
+    --color-logo-glow: color-mix(in srgb, var(--palette-brand-500) 28%, transparent);
+
+    /* Hero */
+    --color-hero-scrim: rgba(0, 0, 0, var(--alpha-backdrop-hero));
+
+    /* Footer (text ≥ 4.5:1 vs black) */
+    --color-footer-bg: #000000;
+    --color-footer-text: #c9c9c9;
+    --color-footer-heading: var(--palette-neutral-0);
+
+    /* Focus ring (always visible, on-accent friendly) */
+    --focus-ring-color: color-mix(in srgb, var(--palette-brand-400) 85%, var(--palette-neutral-0));
+    --focus-ring-offset: 2px;
+
+    color-scheme: dark;
+}
+
+/* Light band: contact + elevated surfaces (inherits only inside section) */
+.contact-section {
+    --color-bg-canvas: var(--palette-neutral-100);
+    --color-bg-raised: var(--palette-neutral-0);
+    --color-bg-surface: var(--palette-neutral-0);
+    --color-text-primary: #141414;
+    --color-text-secondary: #3d3d3d;
+    --color-text-muted: #525252;
+    --color-border-subtle: color-mix(in srgb, var(--palette-neutral-900) 10%, transparent);
+    --color-border-strong: color-mix(in srgb, var(--palette-neutral-900) 16%, transparent);
+    color-scheme: light;
+}
+
+/* -----------------------------------------------------------------------------
+   Base
+   ----------------------------------------------------------------------------- */
+
 body {
     font-family: 'Inter', 'Segoe UI', sans-serif;
-    background: #0b0b0b;
-    color: #fff;
+    background: var(--color-bg-canvas);
+    color: var(--color-text-primary);
 }
 
-/* NAVBAR */
-.navbar {
-    background: rgba(0,0,0,0.7);
-    backdrop-filter: blur(10px);
+/* -----------------------------------------------------------------------------
+   Navigation — aligned with brand tokens; bootstrap overrides
+   ----------------------------------------------------------------------------- */
+
+.navbar.navbar-dark {
+    background: var(--color-nav-bg) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-nav-border);
+    --bs-navbar-color: var(--color-text-secondary);
+    --bs-navbar-hover-color: var(--color-text-primary);
+    --bs-navbar-active-color: var(--color-accent);
+    --bs-navbar-disabled-color: var(--color-text-muted);
+    --bs-navbar-brand-color: var(--color-text-primary);
+    --bs-navbar-brand-hover-color: var(--color-text-primary);
 }
 
-.navbar-brand img {
-    width: 200px;
+.navbar.navbar-dark .nav-link {
+    color: var(--color-text-secondary);
+    transition: color 0.2s ease, background-color 0.2s ease;
+    border-radius: 0.375rem;
+    padding-inline: 0.65rem;
+}
+
+.navbar.navbar-dark .nav-link:hover,
+.navbar.navbar-dark .nav-link:focus-visible {
+    color: var(--color-text-primary);
+    background-color: color-mix(in srgb, var(--palette-brand-500) 12%, transparent);
+}
+
+.navbar.navbar-dark .nav-link.active {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.navbar .navbar-toggler {
+    border-color: var(--color-border-strong);
+}
+
+.navbar .navbar-toggler-icon {
+    filter: invert(1) brightness(1.05);
+}
+
+/* Logo: brand-aligned glow (navbar + footer share palette with header chrome) */
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+}
+
+img.site-logo {
+    background: transparent;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75))
+        drop-shadow(0 0 14px var(--color-logo-glow));
+}
+
+.navbar-brand img.site-logo {
+    width: min(220px, 46vw);
     height: auto;
     max-width: 100%;
-    background: transparent;
-    filter: drop-shadow(0 0 2px rgba(0,0,0,0.8));
 }
 
-/* HERO */
+/* -----------------------------------------------------------------------------
+   Hero (legacy + video)
+   ----------------------------------------------------------------------------- */
+
 .hero {
     height: 95vh;
-    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
-    url('https://images.unsplash.com/photo-1558002038-1055907df827?w=1600') center/cover no-repeat;
+    background:
+        linear-gradient(
+            color-mix(in srgb, var(--palette-neutral-950) 55%, transparent),
+            color-mix(in srgb, var(--palette-neutral-950) 85%, transparent)
+        ),
+        url('https://images.unsplash.com/photo-1558002038-1055907df827?w=1600') center / cover no-repeat;
     display: flex;
     align-items: center;
     text-align: center;
@@ -33,101 +173,246 @@ body {
     font-weight: bold;
 }
 
-/* BUTTON */
+.hero-video {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--color-hero-scrim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-primary);
+}
+
+.hero-overlay h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+}
+
+.hero-overlay p {
+    color: var(--color-text-secondary);
+    font-size: 1.125rem;
+}
+
+/* -----------------------------------------------------------------------------
+   Accent button — fill + hover + active + focus (WCAG focus visible)
+   ----------------------------------------------------------------------------- */
+
 .btn-accent {
-    background: #E84C3D;
+    --bs-btn-color: var(--color-on-accent);
+    --bs-btn-bg: var(--color-accent);
+    --bs-btn-border-color: var(--color-accent);
+    --bs-btn-hover-color: var(--color-on-accent);
+    --bs-btn-hover-bg: var(--color-accent-hover);
+    --bs-btn-hover-border-color: var(--color-accent-hover);
+    --bs-btn-active-color: var(--color-on-accent);
+    --bs-btn-active-bg: var(--color-accent-active);
+    --bs-btn-active-border-color: var(--color-accent-active);
+    --bs-btn-disabled-color: var(--color-text-muted);
+    --bs-btn-disabled-bg: var(--palette-neutral-600);
+    --bs-btn-disabled-border-color: var(--palette-neutral-600);
+    font-weight: 600;
     border: none;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--palette-neutral-950) 35%, transparent);
 }
 
 .btn-accent:hover {
-    background: #c0392b;
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--palette-brand-600) 45%, transparent);
 }
 
-/* SECTION */
+.btn-accent:focus-visible {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+}
+
+/* -----------------------------------------------------------------------------
+   Sections & bootstrap surfaces mapped to tokens where used
+   ----------------------------------------------------------------------------- */
+
 .section {
     padding: 80px 0;
 }
 
-/* NEW SOLUTION CARDS */
+.bg-dark.text-light,
+section.bg-dark {
+    background-color: var(--color-bg-canvas) !important;
+    color: var(--color-text-primary) !important;
+}
+
+/* Solutions page */
+.solutions-section {
+    padding: 100px 0 80px;
+    background: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+}
+
+.solutions-section h2 {
+    color: var(--color-text-primary);
+}
+
+/* -----------------------------------------------------------------------------
+   Solution cards
+   ----------------------------------------------------------------------------- */
+
 .solution-card-new {
     position: relative;
     overflow: hidden;
     border-radius: 12px;
     cursor: pointer;
+    border: 1px solid var(--color-border-subtle);
+    transition:
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.solution-card-new:hover,
+.solution-card-new:focus-within {
+    border-color: var(--color-accent-muted);
+    box-shadow: 0 12px 36px color-mix(in srgb, var(--palette-neutral-950) 55%, transparent);
+}
+
+.solution-card-new:focus-within {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: 2px;
 }
 
 .solution-card-new img {
     width: 100%;
     height: 180px;
     object-fit: cover;
-    transition: 0.4s;
+    transition: transform 0.4s ease;
 }
 
-/* OVERLAY TEXT */
 .solution-card-new .overlay {
     position: absolute;
     bottom: 0;
     width: 100%;
     padding: 15px;
-    background: linear-gradient(transparent, rgba(0,0,0,0.8));
-    color: #fff;
+    background: linear-gradient(
+        transparent,
+        color-mix(in srgb, var(--palette-neutral-950) 82%, transparent)
+    );
+    color: var(--color-text-primary);
     font-weight: 600;
     text-align: center;
 }
 
-/* HOVER EFFECT */
 .solution-card-new:hover img {
-    transform: scale(1.1);
+    transform: scale(1.06);
 }
 
-/* CONTACT */
+/* -----------------------------------------------------------------------------
+   Contact (light surface)
+   ----------------------------------------------------------------------------- */
+
 .contact-section {
-    background: #f5f5f5;
-    color: #111;
+    background: var(--color-bg-canvas);
+    color: var(--color-text-primary);
     padding: 80px 0;
 }
 
-.contact-box {
-    background: #fff;
-    padding: 30px;
-    border-radius: 10px;
-    transition: 0.3s;
+.contact-section h2 {
+    color: var(--color-text-primary);
 }
 
-.contact-box i {
-    background: #6c8cd5;
-    color: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    font-size: 25px;
-    margin-bottom: 15px;
+.contact-box {
+    background: var(--color-bg-raised);
+    padding: 30px;
+    border-radius: 12px;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    border: 1px solid var(--color-border-subtle);
+    height: 100%;
 }
 
 .contact-box:hover {
     transform: translateY(-5px);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--palette-neutral-900) 12%, transparent);
+    border-color: var(--color-accent-muted);
 }
 
-/* MAP */
+.contact-box i {
+    background: linear-gradient(145deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
+    color: var(--color-on-accent);
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 25px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--palette-brand-600) 35%, transparent);
+}
+
+.contact-box h5 {
+    color: var(--color-text-primary);
+}
+
+.contact-box p,
+.contact-box a {
+    color: var(--color-text-secondary);
+}
+
+.contact-box a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--palette-brand-500) 55%, transparent);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.contact-box a:hover {
+    color: var(--color-accent-hover);
+    text-decoration-color: var(--color-accent-hover);
+}
+
+.contact-box a:focus-visible {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* -----------------------------------------------------------------------------
+   Map
+   ----------------------------------------------------------------------------- */
+
 .map-container iframe {
     width: 100%;
-    height: 350px;
+    height: 400px;
     border: 0;
+    border-radius: 12px;
+    border: 1px solid var(--color-border-subtle);
 }
 
-/* FOOTER */
+/* -----------------------------------------------------------------------------
+   Footer
+   ----------------------------------------------------------------------------- */
+
 .footer {
-    background: #000;
-    color: #ccc;
+    background: var(--color-footer-bg);
+    color: var(--color-footer-text);
     padding: 60px 0 20px;
 }
 
-/* TEXT */
 .footer-text {
     font-size: 14px;
     line-height: 1.6;
+    color: var(--color-footer-text);
 }
 
-/* LINKS */
 .footer-links {
     list-style: none;
     padding: 0;
@@ -138,41 +423,41 @@ body {
 }
 
 .footer-links a {
-    color: #ccc;
+    color: var(--color-footer-text);
     text-decoration: none;
-    transition: 0.3s;
+    transition: color 0.2s ease;
 }
 
 .footer-links a:hover {
-    color: #E84C3D;
+    color: var(--color-accent);
 }
 
-/* HEADINGS */
+.footer-links a:focus-visible {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
 .footer h5 {
     margin-bottom: 15px;
-    color: #fff;
+    color: var(--color-footer-heading);
 }
 
-/* BOTTOM */
 .footer-bottom {
     font-size: 13px;
-    opacity: 0.7;
+    color: var(--color-text-muted);
+    opacity: 1;
 }
 
-/* WHATSAPP BUTTON */
-.whatsapp-float {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: #25D366;
-    color: #fff;
-    font-size: 24px;
-    padding: 12px 15px;
-    border-radius: 50%;
-    z-index: 1000;
+.footer hr {
+    border-color: var(--color-border-strong);
+    opacity: 1;
 }
 
-/* BRAND SLIDER */
+/* -----------------------------------------------------------------------------
+   Brand / client sliders
+   ----------------------------------------------------------------------------- */
+
 .brand-slider {
     overflow: hidden;
     position: relative;
@@ -187,19 +472,18 @@ body {
     animation: scrollBrands 25s linear infinite;
 }
 
-/* LOGOS */
 .brand-track img {
     height: 55px;
     object-fit: contain;
     transition: transform 0.3s ease;
+    opacity: 0.92;
 }
 
-/* HOVER EFFECT */
 .brand-track img:hover {
-    transform: scale(1.15);
+    transform: scale(1.12);
+    opacity: 1;
 }
 
-/* SMOOTH LOOP */
 @keyframes scrollBrands {
     0% {
         transform: translateX(0);
@@ -209,7 +493,6 @@ body {
     }
 }
 
-/* CLIENT SLIDER */
 .client-slider {
     overflow: hidden;
     position: relative;
@@ -224,19 +507,18 @@ body {
     animation: scrollClients 20s linear infinite;
 }
 
-/* COLORFUL LOGOS */
 .client-track img {
     height: 60px;
     object-fit: contain;
     transition: transform 0.3s ease;
+    opacity: 0.92;
 }
 
-/* HOVER EFFECT */
 .client-track img:hover {
-    transform: scale(1.15);
+    transform: scale(1.12);
+    opacity: 1;
 }
 
-/* ANIMATION */
 @keyframes scrollClients {
     0% {
         transform: translateX(0);
@@ -246,93 +528,57 @@ body {
     }
 }
 
-/* FADE EDGES (PREMIUM LOOK) */
 .client-slider::before,
 .client-slider::after {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     width: 80px;
     height: 100%;
     z-index: 2;
+    pointer-events: none;
 }
 
 .client-slider::before {
     left: 0;
-    background: linear-gradient(to right, #000, transparent);
+    background: linear-gradient(to right, var(--color-bg-canvas), transparent);
 }
 
 .client-slider::after {
     right: 0;
-    background: linear-gradient(to left, #000, transparent);
+    background: linear-gradient(to left, var(--color-bg-canvas), transparent);
 }
 
-.map-container iframe {
-    width: 100%;
-    height: 400px;
-    border: 0;
-    border-radius: 12px;
-}
+/* -----------------------------------------------------------------------------
+   About card
+   ----------------------------------------------------------------------------- */
 
-/* HERO VIDEO */
-.hero-video {
-    position: relative;
-    height: 100vh;
-    overflow: hidden;
-}
-
-/* VIDEO */
-.bg-video {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: translate(-50%, -50%);
-}
-
-/* DARK OVERLAY */
-.hero-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-}
-
-/* TEXT */
-.hero-overlay h1 {
-    font-size: 3.5rem;
-    font-weight: bold;
-}
-
-
-/* ABOUT CARD */
 .about-card {
-    background: #111;
+    background: var(--color-bg-surface);
     padding: 30px;
     border-radius: 12px;
-    border: 1px solid #222;
-    transition: 0.3s;
+    border: 1px solid var(--color-border-subtle);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
 }
 
 .about-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    border-color: var(--color-accent-muted);
 }
 
-/* LIST STYLE */
 #about ul li {
     margin-bottom: 10px;
+    color: var(--color-text-secondary);
 }
 
-/* ANIMATIONS */
+/* -----------------------------------------------------------------------------
+   Motion / reveal
+   ----------------------------------------------------------------------------- */
+
 .fade-up {
     opacity: 0;
     transform: translateY(40px);
@@ -356,7 +602,10 @@ body {
     transform: translate(0) !important;
 }
 
-/* SOCIAL ICONS */
+/* -----------------------------------------------------------------------------
+   Social — unified brand hover/active (single palette)
+   ----------------------------------------------------------------------------- */
+
 .social-icons a {
     display: inline-block;
     width: 40px;
@@ -364,31 +613,30 @@ body {
     line-height: 40px;
     margin-right: 10px;
     text-align: center;
-    background: #111;
-    color: #fff;
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
     border-radius: 50%;
-    transition: 0.3s;
-    font-size: 16px;
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+    border: 1px solid var(--color-border-subtle);
 }
 
-/* HOVER COLORS (BRAND COLORS) */
 .social-icons a:hover {
     transform: translateY(-3px);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-color: transparent;
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--palette-brand-600) 40%, transparent);
 }
 
-/* INDIVIDUAL COLORS */
-.social-icons a:nth-child(1):hover {
-    background: #1877F2; /* Facebook */
+.social-icons a:active {
+    background: var(--color-accent-active);
 }
 
-.social-icons a:nth-child(2):hover {
-    background: #000; /* X */
-}
-
-.social-icons a:nth-child(3):hover {
-    background: #FF0000; /* YouTube */
-}
-
-.social-icons a:nth-child(4):hover {
-    background: #E1306C; /* Instagram */
+.social-icons a:focus-visible {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: 3px;
 }

@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="styles.css" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
     <link rel="icon" href="favicon.png" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 </head>
 
 <body>
@@ -18,17 +17,17 @@
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <img src="logo.png" width="240" height="auto" />
+                <img class="site-logo" src="logo.png" width="240" height="auto" alt="Owls Eye Surveillance" />
             </a>
 
-            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div id="nav" class="collapse navbar-collapse">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="index.html" class="nav-link active" aria-current="page">Home</a>
                     </li>
                     <li class="nav-item">
                         <a href="solutions.html" class="nav-link">Solutions</a>
@@ -217,15 +216,17 @@ while maintaining a strong focus on quality and customer satisfaction.
             </div>
 
             <div class="map-container mt-5">
-<iframe 
-    src="https://www.google.com/maps?q=No.30/1%20Muniyappa%20Layout%20K.R%20Puram%20Bangalore%20560036&output=embed"
-    allowfullscreen=""
-    loading="lazy">
-</iframe>
-</div>
+                <iframe
+                    src="https://www.google.com/maps?q=No.30/1%20Muniyappa%20Layout%20K.R%20Puram%20Bangalore%20560036&output=embed"
+                    allowfullscreen=""
+                    loading="lazy"
+                    title="Owls Eye Surveillance on Google Maps">
+                </iframe>
+            </div>
+        </div>
+    </section>
 
-<!-- FOOTER -->
-<footer class="footer">
+    <footer class="footer">
 
 <div class="container">
 
@@ -233,7 +234,7 @@ while maintaining a strong focus on quality and customer satisfaction.
 
 <!-- LOGO + ABOUT -->
 <div class="col-md-4 mb-4">
-<img src="logo.png" height="60" class="mb-3">
+<img src="logo.png" height="60" class="mb-3 site-logo" alt="Owls Eye Surveillance">
 <p class="footer-text">
 Reliable security and automation solutions for homes and businesses. 
 We help protect what matters most.
@@ -270,31 +271,28 @@ We help protect what matters most.
 
 </div>
 
-<div class="social-icons mt-3">
+    <div class="container text-center">
+        <div class="social-icons mt-3">
+            <a href="https://www.facebook.com/p/Owls-Eye-Surveillance-System-100072031607138/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://x.com/OwlsEye2021" target="_blank" rel="noopener noreferrer" aria-label="X">
+                <i class="fab fa-x-twitter" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.youtube.com/@owlseye2021" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <i class="fab fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a href="https://instagram.com/owlseyesurveillance" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://wa.me/917598658865" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+    </footer>
 
-    <a href="https://www.facebook.com/p/Owls-Eye-Surveillance-System-100072031607138/" target="_blank">
-    <i class="fab fa-facebook-f"></i>
-    </a>
-    
-    <a href="https://x.com/OwlsEye2021" target="_blank">
-    <i class="fab fa-x-twitter"></i>
-    </a>
-    
-    <a href="https://www.youtube.com/@owlseye2021" target="_blank">
-    <i class="fab fa-youtube"></i>
-    </a>
-    
-    <a href="https://instagram.com/owlseyesurveillance" target="_blank">
-    <i class="fab fa-instagram"></i>
-    </a>
-    
-    <a href="https://wa.me/917598658865" target="_blank" title="WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-    </a>
-    
-</div>
-</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
